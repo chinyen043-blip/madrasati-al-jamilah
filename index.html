@@ -1868,20 +1868,21 @@
         }
       }
 
-      /* ===================== WEB SPEECH TTS (ARABIC) ===================== */
+      /* ===================== AUDIO ARABIC MP3 HD + FALLBACK WEB SPEECH TTS ===================== */
+      const AUDIO_MAP = {"مَدْرَسَةٌ":"audio/8303b7d2c84f.mp3","هٰذِهِ مَدْرَسَةٌ كَبِيرَةٌ.":"audio/04d4d2d1f933.mp3","فَصْلٌ":"audio/7026d7e0076b.mp3","الفَصْلُ نَظِيفٌ وَمُرَتَّبٌ.":"audio/c844452ece77.mp3","مَكْتَبَةٌ":"audio/26c3669b7b2b.mp3","أَقْرَأُ الكِتَابَ فِي المَكْتَبَةِ.":"audio/012b1ea93269.mp3","سَاحَةٌ":"audio/43c1782f5bdf.mp3","يَلْعَبُ الطُّلَّابُ فِي السَّاحَةِ.":"audio/9eba8fa234d3.mp3","مَسْجِدٌ":"audio/d63e68f20da5.mp3","نُصَلِّي الظُّهْرَ فِي المَسْجِدِ.":"audio/f2176a9c0163.mp3","مَقْصَفٌ":"audio/2ac861a3617e.mp3","المَقْصَفُ بِجَانِبِ السَّاحَةِ.":"audio/6624bc7963f5.mp3","كِتَابٌ":"audio/50b39856562a.mp3","هٰذَا كِتَابٌ مُفِيدٌ.":"audio/ad9a7532531c.mp3","قَلَمٌ":"audio/c5b10f243b69.mp3","القَلَمُ عَلَى المَكْتَبِ.":"audio/443ffbf15c4b.mp3","دَفْتَرٌ":"audio/7f57c1e2cf52.mp3","أَكْتُبُ الدَّرْسَ فِي الدَّفْتَرِ.":"audio/d3d4b382b758.mp3","حَقِيبَةٌ":"audio/14a76ad1f13e.mp3","الحَقِيبَةُ ثَقِيلَةٌ.":"audio/5fd0099c9362.mp3","سَبُّورَةٌ":"audio/47d2e1195be0.mp3","السَّبُّورَةُ أَمَامَ الفَصْلِ.":"audio/5678d4128a7e.mp3","مِسْطَرَةٌ":"audio/45a585a58c21.mp3","تِلْكَ مِسْطَرَةٌ طَوِيلَةٌ.":"audio/9ca5b982d8e0.mp3","مُدَرِّسٌ":"audio/aeb331203ed8.mp3","المُدَرِّسُ يَشْرَحُ الدَّرْسَ.":"audio/06a1da7a7f93.mp3","مُدَرِّسَةٌ":"audio/9c26640ddf6e.mp3","هٰذِهِ مُدَرِّسَةٌ نَشِيطَةٌ.":"audio/49c794a951c7.mp3","طَالِبٌ":"audio/8b48d831a295.mp3","هُوَ طَالِبٌ مُجْتَهِدٌ.":"audio/d2f2911cc18e.mp3","طَالِبَةٌ":"audio/8bd4fced25ba.mp3","هِيَ طَالِبَةٌ ذَكِيَّةٌ.":"audio/a71f83be52e7.mp3","هٰذِهِ مَدْرَسَةٌ كَبِيرَةٌ":"audio/c213313a8ed7.mp3","الفَصْلُ نَظِيفٌ وَمُرَتَّبٌ":"audio/d4a442adbea4.mp3","أَقْرَأُ الكِتَابَ فِي المَكْتَبَةِ":"audio/87f579a6eeca.mp3","السَّبُّورَةُ أَمَامَ الفَصْلِ":"audio/c6b0ba62ba10.mp3","هُوَ مُدَرِّسٌ يَشْرَحُ الدَّرْسَ":"audio/0ea771ff6cc0.mp3","أَنَا عُمَرُ. أَنَا طَالِبٌ فِي المَدْرَسَةِ المُتَوَسِّطَةِ. مَدْرَسَتِي كَبِيرَةٌ وَجَمِيلَةٌ. فِيهَا فَصْلٌ نَظِيفٌ، وَمَكْتَبَةٌ وَاسِعَةٌ، وَمَسْجِدٌ جَمِيلٌ، وَسَاحَةٌ وَاسِعَةٌ. فِي الصَّبَاحِ، أَذْهَبُ إِلَى المَدْرَسَةِ مَعَ حَقِيبَتِي. فِي الحَقِيبَةِ كِتَابٌ وَدَفْتَرٌ وَقَلَمٌ وَمِسْطَرَةٌ. أَجْلِسُ فِي الفَصْلِ وَأَسْتَمِعُ إِلَى المُدَرِّسِ. هُوَ يَشْرَحُ الدَّرْسَ عَلَى السَّبُّورَةِ. فِي وَقْتِ الرَّاحَةِ، أَذْهَبُ إِلَى المَكْتَبَةِ لِأَقْرَأَ الكِتَابَ، ثُمَّ أَذْهَبُ إِلَى المَقْصَفِ. وَعِنْدَ الظُّهْرِ، نُصَلِّي الظُّهْرَ فِي المَسْجِدِ جَمَاعَةً. أُحِبُّ مَدْرَسَتِي كَثِيرًا!":"audio/740d858e1cfc.mp3","أَنَا":"audio/79505a16d1f7.mp3","عُمَرُ":"audio/d39bc9d8e470.mp3","فِي":"audio/6e26c65fcca8.mp3","المَدْرَسَةِ":"audio/f4190ba790d3.mp3","المُتَوَسِّطَةِ":"audio/6d1ed56e4943.mp3","مَدْرَسَتِي":"audio/e3df9012b557.mp3","كَبِيرَةٌ":"audio/e8562e6a1b41.mp3","وَجَمِيلَةٌ":"audio/2a1e59b79480.mp3","فِيهَا":"audio/ec0ddbaa2aa1.mp3","نَظِيفٌ":"audio/387c4752fcfd.mp3","وَمَكْتَبَةٌ":"audio/5efd529c36c3.mp3","وَاسِعَةٌ":"audio/d443580224e9.mp3","وَمَسْجِدٌ":"audio/8d0a00afdb1a.mp3","جَمِيلٌ":"audio/3d61c4319d01.mp3","وَسَاحَةٌ":"audio/d751666d6651.mp3","الصَّبَاحِ":"audio/7dd27165be9e.mp3","أَذْهَبُ":"audio/eb4201d55f23.mp3","إِلَى":"audio/4246e3879621.mp3","مَعَ":"audio/e0b4dc008798.mp3","حَقِيبَتِي":"audio/3f6383e813ac.mp3","الحَقِيبَةِ":"audio/5021ad6d8d4c.mp3","وَدَفْتَرٌ":"audio/cfbb61f07028.mp3","وَقَلَمٌ":"audio/e8b67931d910.mp3","وَمِسْطَرَةٌ":"audio/6e58c2c70288.mp3","أَجْلِسُ":"audio/25459056eed5.mp3","الفَصْلِ":"audio/090fcf8fe8b8.mp3","وَأَسْتَمِعُ":"audio/3ec075a01d17.mp3","المُدَرِّسِ":"audio/2cfd66aa634b.mp3","هُوَ":"audio/9bb7945401ca.mp3","يَشْرَحُ":"audio/bfee0aca81d7.mp3","الدَّرْسَ":"audio/072b56c145c7.mp3","عَلَى":"audio/fd8a27601abc.mp3","السَّبُّورَةِ":"audio/16df63f49dc5.mp3","وَقْتِ":"audio/26c3e9bece71.mp3","الرَّاحَةِ":"audio/c94ca081046f.mp3","المَكْتَبَةِ":"audio/3e2c3ac2cd1d.mp3","لِأَقْرَأَ":"audio/9d29868fdaf8.mp3","الكِتَابَ":"audio/6d51c27860a4.mp3","ثُمَّ":"audio/29236f94e269.mp3","المَقْصَفِ":"audio/37a33aeda8b1.mp3","وَعِنْدَ":"audio/4aadae829224.mp3","الظُّهْرِ":"audio/b7999785cc40.mp3","نُصَلِّي":"audio/0f559f709868.mp3","الظُّهْرَ":"audio/43f6a9464740.mp3","المَسْجِدِ":"audio/dd682502db3e.mp3","جَمَاعَةً":"audio/f5099ec42d41.mp3","أُحِبُّ":"audio/96e3f1576030.mp3","كَثِيرًا":"audio/3e148240d5e3.mp3","السَّلَامُ عَلَيْكُمْ يَا فَاطِمَةُ!":"audio/e591472322d5.mp3","وَعَلَيْكُمُ السَّلَامُ يَا عُمَرُ! كَيْفَ حَالُكَ؟":"audio/ec2ebccca55d.mp3","بِخَيْرٍ، وَالحَمْدُ لِلّٰهِ. إِلَى أَيْنَ تَذْهَبِينَ؟":"audio/86d99d8602d6.mp3","أَذْهَبُ إِلَى المَكْتَبَةِ. أُرِيدُ أَنْ أَقْرَأَ كِتَابًا.":"audio/c1d4d7547b1d.mp3","هٰذِهِ فِكْرَةٌ جَمِيلَةٌ! هَلْ مَعَكِ دَفْتَرٌ وَقَلَمٌ؟":"audio/7a027cdd075b.mp3","نَعَمْ، هُمَا فِي حَقِيبَتِي. شُكْرًا يَا عُمَرُ!":"audio/7d3ecc3d6444.mp3","عَفْوًا، إِلَى اللِّقَاءِ!":"audio/e6e2331b21bd.mp3","هٰذِهِ طَالِبَةٌ ذَكِيَّةٌ":"audio/ced2d80c2fac.mp3"};
+      const sharedAudio = new Audio();
+      sharedAudio.preload = "auto";
+      let audioSeq = 0;
+
       let arVoice = null;
       function detectArabicVoice() {
         const statusEl = document.getElementById("ttsStatusText");
-        if (!("speechSynthesis" in window)) {
-          if (statusEl) statusEl.textContent = "Peramban belum mendukung audio otomatis. Gunakan bacaan transliterasi.";
-          return;
+        if ("speechSynthesis" in window) {
+          const voices = window.speechSynthesis.getVoices() || [];
+          arVoice = voices.find(v => /^ar[-_]/i.test(v.lang)) || voices.find(v => /arabic/i.test(v.name)) || null;
         }
-        const voices = window.speechSynthesis.getVoices() || [];
-        arVoice = voices.find(v => /^ar[-_]/i.test(v.lang)) || voices.find(v => /arabic/i.test(v.name)) || null;
         if (statusEl) {
-          statusEl.textContent = arVoice
-            ? `Aktif (${arVoice.name} • ${arVoice.lang})`
-            : "Mode standar (audio otomatis memakai suara ar-SA perangkat bila tersedia)";
+          statusEl.textContent = "Aktif (Audio Arab MP3 HD • kompatibel semua HP & browser)";
         }
       }
       if ("speechSynthesis" in window) {
@@ -1891,25 +1892,94 @@
         detectArabicVoice();
       }
 
-      function speakArabic(text, onEnd) {
+      function stopActiveAudio() {
+        audioSeq++;
+        try {
+          sharedAudio.onended = null;
+          sharedAudio.onerror = null;
+          sharedAudio.onloadedmetadata = null;
+          sharedAudio.pause();
+          sharedAudio.currentTime = 0;
+        } catch (e) {}
+        try {
+          if ("speechSynthesis" in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+            window.speechSynthesis.cancel();
+          }
+        } catch (e) {}
+      }
+
+      function fallbackSpeechSynthesis(text, seq, onEnd) {
+        if (seq !== audioSeq) return;
         if (!("speechSynthesis" in window)) {
-          showToast("Browser ini belum mendukung suara Arabic TTS.");
+          showToast("Audio gagal diputar. Pastikan terhubung internet atau buka di Chrome.");
           if (onEnd) onEnd();
           return;
         }
         try {
-          window.speechSynthesis.cancel();
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+          }
           const u = new SpeechSynthesisUtterance(text);
           u.lang = arVoice ? arVoice.lang : "ar-SA";
           if (arVoice) u.voice = arVoice;
           u.rate = state.ttsRate || 0.95;
           u.pitch = 1;
-          if (onEnd) u.onend = onEnd;
-          u.onerror = () => { if (onEnd) onEnd(); };
+          let finished = false;
+          const done = () => {
+            if (finished || seq !== audioSeq) return;
+            finished = true;
+            if (onEnd) onEnd();
+          };
+          u.onend = done;
+          u.onerror = () => {
+            if (!arVoice) {
+              showToast("Paket suara Arab belum tersedia di HP ini. Hubungkan internet atau buka di Chrome.");
+            }
+            done();
+          };
           window.speechSynthesis.speak(u);
         } catch (e) {
-          if (onEnd) onEnd();
+          if (onEnd && seq === audioSeq) onEnd();
         }
+      }
+
+      function speakArabic(text, onEnd) {
+        const key = String(text || "").trim();
+        if (!key) { if (onEnd) onEnd(); return; }
+        stopActiveAudio();
+        const mySeq = audioSeq;
+        const cleanKey = key.replace(/[.,!؟،]/g, "").trim();
+        const audioSrc = AUDIO_MAP[key] || AUDIO_MAP[cleanKey] || null;
+        if (audioSrc) {
+          const targetRate = (state.ttsRate && state.ttsRate < 0.85) ? 0.75 : 1.0;
+          let fellBack = false;
+          const triggerFallback = () => {
+            if (fellBack || mySeq !== audioSeq) return;
+            fellBack = true;
+            sharedAudio.onended = null;
+            sharedAudio.onerror = null;
+            fallbackSpeechSynthesis(key, mySeq, onEnd);
+          };
+          sharedAudio.onended = () => {
+            if (mySeq !== audioSeq) return;
+            if (onEnd) onEnd();
+          };
+          sharedAudio.onerror = triggerFallback;
+          sharedAudio.onloadedmetadata = () => {
+            if (mySeq !== audioSeq) return;
+            try { sharedAudio.playbackRate = targetRate; } catch (e) {}
+          };
+          try { sharedAudio.defaultPlaybackRate = targetRate; } catch (e) {}
+          sharedAudio.src = audioSrc;
+          try { sharedAudio.load(); } catch (e) {}
+          try { sharedAudio.playbackRate = targetRate; } catch (e) {}
+          const playPromise = sharedAudio.play();
+          if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch(triggerFallback);
+          }
+          return;
+        }
+        fallbackSpeechSynthesis(key, mySeq, onEnd);
       }
 
       /* ===================== UTILITIES ===================== */
@@ -2537,9 +2607,16 @@
       }
       document.getElementById("playAllDialogueBtn").addEventListener("click", () => {
         let i = 0;
+        let runSeq = null;
         const playNext = () => {
           if (i >= DIALOGUE.length) return;
-          speakArabic(DIALOGUE[i].ar, () => { i++; setTimeout(playNext, 350); });
+          if (runSeq !== null && audioSeq !== runSeq) return;
+          speakArabic(DIALOGUE[i].ar, () => {
+            if (runSeq !== null && audioSeq !== runSeq) return;
+            i++;
+            setTimeout(playNext, 320);
+          });
+          runSeq = audioSeq;
         };
         playNext();
       });
