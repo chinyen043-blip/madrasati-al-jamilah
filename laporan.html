@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan Pengembangan ADDIE — Madrasatī al-Jamīlah (Asif Saeful Umam)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f5c46'/%3E%3Cpath d='M32 10L39 25L54 32L39 39L32 54L25 39L10 32L25 25Z' fill='none' stroke='%23fde8b2' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23fde8b2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald: #0f5c46;
+      --emerald-dark: #0a4232;
+      --emerald-light: #ebf5f0;
+      --gold: #c18a26;
+      --gold-light: #fbf3e1;
+      --ink: #1c2a25;
+      --muted: #53635c;
+      --border: #dfd6c3;
+      --bg: #f6f2ea;
+      --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+      --font-ar: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.62;
+      font-size: 14.5px;
+    }
+    .ar {
+      font-family: var(--font-ar);
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: 1.22em;
+      line-height: 1.7;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(246, 242, 234, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .toolbar-inner {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1.5px solid var(--emerald);
+      background: var(--emerald);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 8px 15px;
+      border-radius: 10px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn.ghost {
+      background: #fff;
+      color: var(--emerald-dark);
+      border-color: var(--border);
+    }
+    .page {
+      max-width: 900px;
+      margin: 24px auto 48px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 42px;
+      box-shadow: 0 10px 30px rgba(15, 61, 46, 0.08);
+    }
+    .cover {
+      background: linear-gradient(130deg, #0d4f3c, #177258);
+      color: #fff;
+      border-radius: 14px;
+      padding: 28px 30px;
+      margin-bottom: 26px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover-label {
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #f6dfab;
+      margin-bottom: 8px;
+    }
+    .cover h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      line-height: 1.28;
+    }
+    .cover .ar-big {
+      display: block;
+      font-family: var(--font-ar);
+      direction: rtl;
+      font-size: 2.3rem;
+      color: #fde8b2;
+      margin: 8px 0 4px;
+      text-align: left;
+      line-height: 1.5;
+    }
+    .cover-meta {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.22);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+    .cover-meta span { display: block; font-size: 0.72rem; color: rgba(255,255,255,0.75); }
+    .cover-meta strong { color: #fff; }
+    h2 {
+      color: var(--emerald-dark);
+      font-size: 1.18rem;
+      margin: 28px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--emerald-light);
+    }
+    h3 { color: var(--emerald); font-size: 0.98rem; margin: 16px 0 6px; }
+    p { margin: 6px 0 10px; }
+    ul, ol { margin: 6px 0 12px; padding-left: 20px; }
+    li { margin-bottom: 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 0.85rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--emerald-light);
+      color: var(--emerald-dark);
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #fcfaf6; }
+    .badge-ok {
+      display: inline-block;
+      background: var(--emerald-light);
+      color: var(--emerald-dark);
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .callout {
+      background: var(--gold-light);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 12px 15px;
+      margin: 12px 0 16px;
+      font-size: 0.88rem;
+    }
+    .flow-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .flow-box {
+      background: #f6faf8;
+      border: 1px solid #bcd8cc;
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 0.78rem;
+    }
+    .flow-box strong { display: block; color: var(--emerald-dark); margin-bottom: 2px; }
+    .footer-sign {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.86rem;
+    }
+    @media (max-width: 720px) {
+      .page { margin: 12px; padding: 20px 18px; }
+      .flow-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media print {
+      body { background: #fff; font-size: 11.5px; }
+      .toolbar { display: none; }
+      .page { margin: 0; border: none; box-shadow: none; padding: 8px 0; max-width: none; }
+      h2 { break-after: avoid; }
+      table, .cover, .callout, .flow-row { break-inside: avoid; }
+      .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      th, .badge-ok, .callout { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <div style="font-size:0.86rem; font-weight:700; color:var(--emerald-dark);">📄 Laporan Pengembangan Media (Model ADDIE)</div>
+      <div style="display:flex; gap:8px;">
+        <a href="index.html" class="btn ghost">← Buka Media Interaktif</a>
+        <button class="btn" type="button" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page">
+    <section class="cover">
+      <div class="cover-label">Laporan Perancangan, Pengembangan, dan Pengujian Produk</div>
+      <h1>
+        <span class="ar-big">مَدْرَسَتِي الجَمِيلَةُ</span>
+        Media Pembelajaran Bahasa Arab Interaktif Berbasis HTML5 Standalone
+      </h1>
+      <div class="cover-meta">
+        <div><span>Nama Mahasiswa</span><strong>Asif Saeful Umam</strong></div>
+        <div><span>NIM</span><strong>1242030119</strong></div>
+        <div><span>Batas Pengumpulan</span><strong>25 Desember 2026</strong></div>
+        <div><span>Versi & Format Produk</span><strong>v1.1 • index.html Offline-Ready</strong></div>
+      </div>
+    </section>
+
+    <h2>BAB I — Analisis Kebutuhan Pembelajaran (Analysis)</h2>
+    <p>Pengembangan media <strong>Madrasatī al-Jamīlah</strong> (<em>Sekolahku yang Indah</em>) berangkat dari kebutuhan nyata pembelajaran Bahasa Arab tingkat pemula (MTs/SMP Kelas VII atau mahasiswa matrikulasi Level CEFR A1) yang sering mengalami:</p>
+    <ul>
+      <li><strong>Hafalan kosakata terlepas dari konteks:</strong> Peserta didik menghafal arti kata tanpa menguasai jenis kelamin kata (<em>mudzakkar</em>/<em>mu'annats</em>), bentuk jamak, dan penerapannya dalam kalimat.</li>
+      <li><strong>Latihan struktur kalimat pasif:</strong> Latihan <em>tarakib</em> di buku cetak minim umpan balik langsung sehingga kesalahan berulang tidak segera terkoreksi.</li>
+      <li><strong>Terbatasnya sarana <em>istima'</em> & <em>kalam</em> mandiri:</strong> Siswa membutuhkan media audio pelafalan dan ruang latihan ucap yang fleksibel di luar kelas.</li>
+      <li><strong>Aksesibilitas perangkat & kuota:</strong> Terinspirasi konsep video referensi (game edukasi HTML mandiri via ZArchiver &amp; Chrome: <code>youtube.com/shorts/8uRnpfK9Cag</code>), produk dikemas menjadi <strong>satu file HTML5 (±132 KB)</strong> yang ringan, cepat, tanpa instalasi, dan tetap berjalan offline di ponsel Android maupun laptop.</li>
+    </ul>
+
+    <h2>BAB II — Desain Instruksional &amp; Keselarasan (Design)</h2>
+    <div class="flow-row">
+      <div class="flow-box"><strong>Stasiun 1</strong>Kamus Mufradat<br/><bdi class="ar" dir="rtl">كَنْزُ المُفْرَدَاتِ</bdi></div>
+      <div class="flow-box"><strong>Stasiun 2</strong>Game &amp; Istima'<br/><bdi class="ar" dir="rtl">لُعْبَةٌ وَاسْتِمَاعٌ</bdi></div>
+      <div class="flow-box"><strong>Stasiun 3</strong>Tarakib &amp; Kitabah<br/><bdi class="ar" dir="rtl">تَرَاكِيبُ وَكِتَابَةٌ</bdi></div>
+      <div class="flow-box"><strong>Stasiun 4</strong>Qira'ah &amp; Kalam<br/><bdi class="ar" dir="rtl">قِرَاءَةٌ وَكَلَامٌ</bdi></div>
+      <div class="flow-box"><strong>Stasiun 5</strong>Evaluasi &amp; Sertifikat<br/><bdi class="ar" dir="rtl">تَقْيِيمٌ وَشَهَادَةٌ</bdi></div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:24%;">Tujuan Pembelajaran</th>
+          <th style="width:24%;">Materi Inti</th>
+          <th style="width:28%;">Strategi &amp; Fitur Media</th>
+          <th style="width:24%;">Asesmen / Evaluasi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Menguasai makna, harakat, jenis, dan jamak 16 kosakata sekolah.</td>
+          <td>6 tempat, 6 perlengkapan, 4 warga sekolah (8 <em>mudzakkar</em>, 8 <em>mu'annats</em>).</td>
+          <td>Flashcard 3D bolak-balik, filter kategori, audio TTS, tombol <code>Tandai / Hafal</code> di dua sisi.</td>
+          <td>Game Cocokkan Pasangan + 4 soal evaluasi akhir <em>Mufradat</em>.</td>
+        </tr>
+        <tr>
+          <td>Menangkap pelafalan kata &amp; kalimat pendek Arab (<em>istima'</em>).</td>
+          <td>Kosakata &amp; kalimat sekolah (audio pelan 0.7x &amp; normal 1.0x).</td>
+          <td>Kuis <em>Tebak Audio</em> dengan teks Arab tersembunyi sebelum menjawab.</td>
+          <td>6 soal latihan menyimak + 3 soal audio evaluasi akhir.</td>
+        </tr>
+        <tr>
+          <td>Menerapkan <em>isim isyarah</em>, <em>mubtada'-khabar</em>, &amp; <em>fi'il mudhari'</em>.</td>
+          <td><bdi class="ar" dir="rtl">هٰذَا/هٰذِهِ</bdi>, keselarasan jenis, awalan <bdi class="ar" dir="rtl">أَ/تَ/يَ</bdi> dan <bdi class="ar" dir="rtl">تَقْرَئِينَ</bdi>.</td>
+          <td>Tabel kaidah visual + permainan susun kata RTL (<em>kitabah</em>) dengan petunjuk &amp; koreksi kaidah.</td>
+          <td>5 soal susun kata + 4 soal <em>Tarakib</em> &amp; 2 soal <em>Kitabah</em> di evaluasi.</td>
+        </tr>
+        <tr>
+          <td>Memahami teks bacaan pendek (<em>qira'ah</em>) bertahap.</td>
+          <td>Teks 3 paragraf <bdi class="ar" dir="rtl">يَوْمِي فِي المَدْرَسَةِ</bdi>.</td>
+          <td>Kamus kontekstual klik-per-kata + <em>toggle</em> Sembunyikan/Tampilkan Harakat.</td>
+          <td>2 soal pemahaman langsung + 2 soal <em>Qira'ah</em> di evaluasi akhir.</td>
+        </tr>
+        <tr>
+          <td>Mempraktikkan dialog pendek (<em>kalam</em>).</td>
+          <td>Dialog 7 giliran Umar &amp; Fatimah.</td>
+          <td>Gelembung chat audio + putar semua + <em>Speech Recognition</em> (dengan alternatif mandiri).</td>
+          <td>Kecocokan ucap otomatis &amp; pencatatan penyelesaian stasiun.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>BAB III — Pengembangan &amp; Akurasi Bahasa Arab (Development)</h2>
+    <div class="callout">
+      <strong>Keunggulan Inovasi Teknis:</strong> 100% <em>single-file HTML5</em> tanpa server maupun akun berbayar, dilengkapi audio sintesis <em>Web Audio API</em>, pelafalan <em>Web Speech API</em> (<code>ar-SA</code>), penyimpanan progres lokal (<code>localStorage</code>), isolasi arah teks <code>&lt;bdi dir="rtl"&gt;</code>, serta generator sertifikat digital PNG melalui <code>&lt;canvas&gt;</code>.
+    </div>
+
+    <h3>Daftar 16 Mufradat Terverifikasi (8 Mudzakkar &amp; 8 Mu'annats)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>No</th><th>Kategori</th><th>Mufradat</th><th>Jenis</th><th>Jamak</th><th>Arti</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Tempat</td><td class="ar">مَدْرَسَةٌ</td><td>Mu'annats</td><td class="ar">مَدَارِسُ</td><td>Sekolah</td></tr>
+        <tr><td>2</td><td>Tempat</td><td class="ar">فَصْلٌ</td><td>Mudzakkar</td><td class="ar">فُصُولٌ</td><td>Ruang kelas</td></tr>
+        <tr><td>3</td><td>Tempat</td><td class="ar">مَكْتَبَةٌ</td><td>Mu'annats</td><td class="ar">مَكْتَبَاتٌ</td><td>Perpustakaan</td></tr>
+        <tr><td>4</td><td>Tempat</td><td class="ar">سَاحَةٌ</td><td>Mu'annats</td><td class="ar">سَاحَاتٌ</td><td>Halaman sekolah</td></tr>
+        <tr><td>5</td><td>Tempat</td><td class="ar">مَسْجِدٌ</td><td>Mudzakkar</td><td class="ar">مَسَاجِدُ</td><td>Masjid</td></tr>
+        <tr><td>6</td><td>Tempat</td><td class="ar">مَقْصَفٌ</td><td>Mudzakkar</td><td class="ar">مَقَاصِفُ</td><td>Kantin</td></tr>
+        <tr><td>7</td><td>Perlengkapan</td><td class="ar">كِتَابٌ</td><td>Mudzakkar</td><td class="ar">كُتُبٌ</td><td>Buku</td></tr>
+        <tr><td>8</td><td>Perlengkapan</td><td class="ar">قَلَمٌ</td><td>Mudzakkar</td><td class="ar">أَقْلَامٌ</td><td>Pena / pulpen</td></tr>
+        <tr><td>9</td><td>Perlengkapan</td><td class="ar">دَفْتَرٌ</td><td>Mudzakkar</td><td class="ar">دَفَاتِرُ</td><td>Buku tulis</td></tr>
+        <tr><td>10</td><td>Perlengkapan</td><td class="ar">حَقِيبَةٌ</td><td>Mu'annats</td><td class="ar">حَقَائِبُ</td><td>Tas</td></tr>
+        <tr><td>11</td><td>Perlengkapan</td><td class="ar">سَبُّورَةٌ</td><td>Mu'annats</td><td class="ar">سَبُّورَاتٌ</td><td>Papan tulis</td></tr>
+        <tr><td>12</td><td>Perlengkapan</td><td class="ar">مِسْطَرَةٌ</td><td>Mu'annats</td><td class="ar">مَسَاطِرُ</td><td>Penggaris</td></tr>
+        <tr><td>13</td><td>Warga Sekolah</td><td class="ar">مُدَرِّسٌ</td><td>Mudzakkar</td><td class="ar">مُدَرِّسُونَ</td><td>Guru (lk.)</td></tr>
+        <tr><td>14</td><td>Warga Sekolah</td><td class="ar">مُدَرِّسَةٌ</td><td>Mu'annats</td><td class="ar">مُدَرِّسَاتٌ</td><td>Guru (pr.)</td></tr>
+        <tr><td>15</td><td>Warga Sekolah</td><td class="ar">طَالِبٌ</td><td>Mudzakkar</td><td class="ar">طُلَّابٌ</td><td>Siswa (lk.)</td></tr>
+        <tr><td>16</td><td>Warga Sekolah</td><td class="ar">طَالِبَةٌ</td><td>Mu'annats</td><td class="ar">طَالِبَاتٌ</td><td>Siswi (pr.)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>BAB IV — Pengujian &amp; Perbaikan Iteratif (Implementation &amp; Evaluation)</h2>
+    <p>Pengujian fungsional <em>black-box</em> otomatis dan interaktif dilaksanakan pada <strong>25 Desember 2026</strong> pada resolusi Desktop (1280×712) dan Mobile (390×844). Seluruh temuan awal pada versi v1.0 telah diperbaiki pada versi v1.1:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%;">Area Uji</th>
+          <th style="width:32%;">Temuan Awal (v1.0)</th>
+          <th style="width:34%;">Perbaikan (v1.1)</th>
+          <th style="width:12%;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Sintaks &amp; Kamus</td><td>Verifikasi <em>script</em> &amp; seluruh kata <em>qira'ah</em>.</td><td>0 sintaks error, <strong>0 missing glossary keys</strong>.</td><td><span class="badge-ok">LULUS</span></td></tr>
+        <tr><td>Stasiun 1 (Flashcard)</td><td>Tombol <code>Tandai</code> hanya ada di sisi depan.</td><td>Menambahkan tombol <code>Tandai / Hafal</code> sinkron di sisi belakang.</td><td><span class="badge-ok">LULUS</span></td></tr>
+        <tr><td>Stasiun 2 (Timer)</td><td>Timer berjalan sejak halaman dimuat (01:05).</td><td>Memindahkan pemicu timer ke klik kartu pertama (<code>00:00</code>).</td><td><span class="badge-ok">LULUS</span></td></tr>
+        <tr><td>Stasiun 3 (Tabel)</td><td>Pasangan <bdi class="ar" dir="rtl">أَنْتَ / أَنْتِ</bdi> terpotong rapat.</td><td>Menambah <code>padding</code>, <code>line-height: 1.9</code>, dan <code>white-space: nowrap</code>.</td><td><span class="badge-ok">LULUS</span></td></tr>
+        <tr><td>Stasiun 4 (Bidi)</td><td>Kurung Latin terbalik di sekitar kata Arab.</td><td>Membungkus kata Arab tooltip dengan <code>&lt;bdi dir="rtl"&gt;</code>.</td><td><span class="badge-ok">LULUS</span></td></tr>
+        <tr><td>Console &amp; Aset</td><td>Muncul 404/403 untuk <code>/favicon.ico</code>.</td><td>Menambahkan inline SVG favicon (data URI).</td><td><span class="badge-ok">LULUS</span></td></tr>
+        <tr><td>Mobile &amp; Reset</td><td>Scrollbar tab tebal &amp; reset belum bersihkan semua view.</td><td>Menyembunyikan scrollbar native &amp; reset penuh seluruh stasiun.</td><td><span class="badge-ok">LULUS</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3>Kunci Jawaban Evaluasi Akhir (15 Soal)</h3>
+    <p style="font-size:0.86rem;">
+      <strong>Mufradat:</strong> 1.B · 2.C (<bdi class="ar" dir="rtl">حَقَائِبُ</bdi>) · 3.C (<bdi class="ar" dir="rtl">سَبُّورَةٌ</bdi>) · 4.A (<bdi class="ar" dir="rtl">المُدَرِّسُ</bdi>) &nbsp;|&nbsp;
+      <strong>Istima':</strong> 5.B · 6.C (<bdi class="ar" dir="rtl">مَسْجِدٌ</bdi>) · 7.B &nbsp;|&nbsp;
+      <strong>Tarakib:</strong> 8.B (<bdi class="ar" dir="rtl">هٰذِهِ</bdi>) · 9.C (<bdi class="ar" dir="rtl">نَظِيفَةٌ</bdi>) · 10.D (<bdi class="ar" dir="rtl">تَقْرَئِينَ</bdi>) · 11.C (<bdi class="ar" dir="rtl">ذٰلِكَ</bdi>) &nbsp;|&nbsp;
+      <strong>Qira'ah:</strong> 12.C · 13.D (<bdi class="ar" dir="rtl">المَسْجِدِ</bdi>) &nbsp;|&nbsp;
+      <strong>Kitabah:</strong> 14.B · 15.A
+    </p>
+
+    <h3>Panduan Penggunaan Cepat</h3>
+    <ol>
+      <li><strong>Android (seperti video referensi):</strong> Simpan <code>index.html</code> → buka lewat <strong>ZArchiver / File Manager</strong> → pilih <strong>Google Chrome</strong>.</li>
+      <li><strong>Laptop / PC:</strong> Klik ganda <code>index.html</code> pada browser modern (Chrome/Edge/Firefox).</li>
+      <li><strong>Cetak Laporan PDF:</strong> Klik tombol <strong>Cetak / Simpan PDF</strong> di bagian atas halaman ini.</li>
+    </ol>
+
+    <div class="footer-sign">
+      <div>
+        <strong>Instrumen Validasi Siap Pakai:</strong> Skala Likert 1–4 (Kelayakan Materi, Akurasi Bahasa Arab, Kualitas Teknis/UI, &amp; Respons Peserta Didik).
+      </div>
+      <div style="text-align:right;">
+        25 Desember 2026<br/>
+        <strong>Asif Saeful Umam</strong><br/>
+        NIM: 1242030119
+      </div>
+    </div>
+  </main>
+</body>
+</html>
